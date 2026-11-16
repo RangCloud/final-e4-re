@@ -31,11 +31,11 @@ export default function Mainpage() {
       if (session) {
         // 세션 ID를 사용하여 DB에서 사용자 정보를 가져옵니다.
         const response = await fetch(`/api/duplicatename`);
+        if (!response.ok) return;
         const dbUser = await response.json();
-        console.log(dbUser);
 
-        // changename 필드가 false인 경우 리다이렉트를 수행합니다.
-        if (dbUser.changename.changename === false) {
+        // 처음 가입한 사용자는 changename 필드가 없으므로(undefined) true가 아니면 닉네임 설정 페이지로 이동
+        if (dbUser.changename?.changename !== true) {
           router.push("/hello");
         }
       }

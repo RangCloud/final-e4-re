@@ -14,7 +14,6 @@ const UserSchema = new Schema<IUser>(
     },
     email: {
       type: String,
-      unique: true,
     },
     emailVerified: {
       type: Boolean,
@@ -32,5 +31,13 @@ const UserSchema = new Schema<IUser>(
     versionKey: false,
   }
 );
+// 이메일은 있을 때만 중복 불가.
+// 카카오처럼 이메일을 주지 않는 로그인은 email이 null로 저장되는데,
+// 일반 unique 인덱스면 두 번째 이메일 없는 사용자부터 가입이 실패한다.
+UserSchema.index(
+  { email: 1 },
+  { unique: true, partialFilterExpression: { email: { $type: "string" } } }
+);
+
 const User = mongoose.models.User || mongoose.model<IUser>("User", UserSchema);
 export default User;

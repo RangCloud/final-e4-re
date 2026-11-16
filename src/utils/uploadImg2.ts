@@ -1,25 +1,4 @@
-import axios from "axios";
-const CLOUDINARY_NAME = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
-const PRESETS_NAME = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET as string;
+import { resizeImageToDataUrl } from "./uploadImg";
 
-export const uploadImg2 = async (originFileName: File) => {
-  try {
-    const formData = new FormData();
-    formData.append("file", originFileName);
-    formData.append("upload_preset", PRESETS_NAME);
-
-    const { data } = await axios.post(
-      `https://api.cloudinary.com/v1_1/${CLOUDINARY_NAME}/image/upload`,
-      formData,
-      {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-      }
-    );
-    console.log(data);
-    return data;
-  } catch (error) {
-    console.log("이미지 전송 실패.", error);
-  }
-};
+/** 프로필 이미지: 긴 변 256px (세션 응답에도 포함되므로 작게 유지) */
+export const uploadImg2 = (file: File) => resizeImageToDataUrl(file, 256, 0.85);

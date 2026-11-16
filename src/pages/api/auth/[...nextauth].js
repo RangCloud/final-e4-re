@@ -22,6 +22,13 @@ export const authOptions = {
   ],
   // mongoose(connectDB)와 같은 "e4" DB의 users 컬렉션을 사용
   adapter: MongoDBAdapter(getMongoClient, { databaseName: "e4" }),
+  callbacks: {
+    // 세션에 DB 사용자 id를 포함 (이메일이 없는 카카오 로그인도 식별 가능하도록)
+    session({ session, user }) {
+      if (session.user && user) session.user.id = user.id;
+      return session;
+    },
+  },
   secret: process.env.NEXTAUTH_SECRET,
 };
 

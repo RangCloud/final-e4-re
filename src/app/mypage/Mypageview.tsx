@@ -10,14 +10,14 @@ const Mypageview = () => {
   const router = useRouter();
   const { data: session, status, update } = useSession();
   const [name, setName] = useState<string>(session?.user?.name || "");
-  const [file, setFile] = useState<File | null>(null);
   const [ImgSrc, setImgSrc] = useState<string | { secure_url: string }>("");
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
       const file: File = e.target.files[0];
+      if (!file) return;
       const fileUrl = await uploadImg2(file);
-      setFile(file);
+      if (!fileUrl) return; // 변환 실패 시 uploadImg2에서 안내
       setImgSrc(fileUrl);
     }
   };
@@ -29,9 +29,8 @@ const Mypageview = () => {
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData();
-    if (file) {
-      formData.append("file", file);
-    }
+    // 이미지는 브라우저에서 줄인 data URL(imgSrc)로만 전송
+    // (원본 파일까지 보내면 Vercel 요청 크기 제한 4.5MB에 걸릴 수 있음)
     formData.append(
       "data",
       JSON.stringify({

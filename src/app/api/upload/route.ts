@@ -1,40 +1,36 @@
 import { NextResponse, NextRequest } from "next/server";
-import connectDB from "@/config/db/connectDB";
 import User from "@/models/user";
 import { routeWrapperWithError } from "@/utils/routeWrapperWithError";
+import { getSessionUserId } from "@/utils/getSessionUserId";
 
+/* 마이페이지: 닉네임 / 프로필 이미지 변경 */
 export const POST = routeWrapperWithError(async (req: NextRequest) => {
+  const userId = await getSessionUserId();
+  if (!userId) {
+    return NextResponse.json({ message: "로그인이 필요합니다." }, { status: 401 });
+  }
+
   const formData = await req.formData();
   const data = JSON.parse(formData.get("data") as string);
-  const name = data.name;
-  const email = data.email;
-  const url = data.imgSrc.url;
-  console.log(name, email, url);
+  const name: string = data.name;
+  // 새 이미지를 고르지 않았으면 imgSrc가 ""이므로 url이 없음 → 기존 프로필 사진 유지
+  const url: string | undefined = data.imgSrc?.url;
 
-  await connectDB();
-
-  const existingUser = await User.findOne({
-    name: name,
-    email: { $ne: data.email },
-  });
+  const existingUser = await User.findOne({ name, _id: { $ne: userId } });
   if (existingUser) {
-    throw new Error("This name is already taken");
-  }
-  // data.email과 일치하는 사용자를 찾아서 이름과 이미지 URL을 업데이트
-  const user = await User.findOneAndUpdate(
-    { email: data.email },
-    { name: name, image: url },
-    { new: true } // 이 옵션은 업데이트된 문서를 반환
-  );
-
-  if (user) {
-    console.log(
-      "이메일이 일치하는 사용자를 찾아서 이름과 이미지 URL을 업데이트했습니다:",
-      user
+    return NextResponse.json(
+      { message: "This name is already taken" },
+      { status: 409 }
     );
-    // 업데이트된 사용자 정보를 클라이언트에게 반환
-    return NextResponse.json(user);
-  } else {
-    console.log("이메일이 일치하는 사용자를 찾지 못했습니다.");
   }
+
+  const user = await User.findByIdAndUpdate(
+    userId,
+    { name, ...(url && { image: url }) },
+    { new: true } // 업데이트된 문서를 반환
+  );
+  if (!user) {
+    return NextResponse.json({ message: "사용자를 찾을 수 없습니다." }, { status: 404 });
+  }
+  return NextResponse.json(user);
 });

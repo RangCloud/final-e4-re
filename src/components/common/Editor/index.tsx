@@ -55,12 +55,14 @@ export default function Editor({ content, setContent, placeholder }: IEditor) {
     // 이미지 업로드해서 이미지 가져와야함
     input.onchange = async (event: any) => {
       const file: File = event?.target?.files[0];
+      if (!file) return;
       const data = await uploadImg(file);
+      if (!data) return; // 변환 실패 시 uploadImg에서 안내 후 종료
 
       // 에디터 객체 가져오기
       const editor = quillRef.current.getEditor();
-      // 현재 데이터 커서 위치 가져오기
-      const range = editor.getSelection();
+      // 현재 커서 위치 가져오기 (포커스가 없으면 true로 포커스를 주고 위치를 받음)
+      const range = editor.getSelection(true);
       // 가져온 위치(editor.insertEmbed)에 이미지 삽입, 세번째 파라미터에 넣어주면된다.
       editor.insertEmbed(range.index, "image", data.url);
     };
