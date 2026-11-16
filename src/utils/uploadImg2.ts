@@ -1,6 +1,6 @@
 import axios from "axios";
-const CLOUDINARY_NAME = "dudacdjnd";
-const PRESETS_NAME = "oqdugyzh";
+const CLOUDINARY_NAME = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+const PRESETS_NAME = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET as string;
 
 export const uploadImg2 = async (originFileName: File) => {
   try {

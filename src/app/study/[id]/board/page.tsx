@@ -3,9 +3,9 @@ import BoardView from "./page.view";
 import { loadBoardApi } from "@/axios/fetcher/board";
 import { IResponseBoard } from "@/interfaces/study_board";
 
-const Page = async ({ params }: { params: { id: string } }) => {
+const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
   try {
-    const studyId = params.id
+    const { id: studyId } = await params;
     const data: IResponseBoard[] = await loadBoardApi(studyId);
     return <BoardView data={data} studyId={studyId}/>;
   } catch(error) {

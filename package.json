@@ -1,41 +1,41 @@
 {
-  "name": "my-app",
+  "name": "final-e4-re",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
-    "@choutkamartin/mongoose-adapter": "^0.1.0",
-    "@next-auth/mongodb-adapter": "^1.1.3",
-    "@toast-ui/editor": "^3.2.2",
-    "@types/react-datepicker": "^4.19.3",
+    "@auth/mongodb-adapter": "^3.11.3",
     "@types/react-slick": "^0.23.12",
-    "axios": "^1.6.2",
-    "dayjs": "^1.11.10",
-    "mongoose": "^6.1.3",
-    "next": "13.5.6",
-    "next-auth": "^4.21.1",
-    "next-cloudinary": "^5.10.0",
-    "quill-image-resize-module-react": "^3.0.0",
-    "react": "^18.2.0",
-    "react-datepicker": "^4.24.0",
-    "react-dom": "^18.2.0",
-    "react-icons": "^4.12.0",
-    "react-intersection-observer": "^9.5.3",
-    "react-quill": "^2.0.0",
-    "react-slick": "^0.29.0",
+    "axios": "^1.21.1",
+    "dayjs": "^1.11.23",
+    "mongodb": "~6.20.0",
+    "mongoose": "^8.24.9",
+    "next": "^16.4.6",
+    "next-auth": "^4.24.15",
+    "quill-resize-module": "^2.1.3",
+    "react": "^19.3.1",
+    "react-datepicker": "^9.1.0",
+    "react-dom": "^19.3.1",
+    "react-icons": "^5.7.0",
+    "react-intersection-observer": "^11.0.1",
+    "react-quill-new": "^3.8.3",
+    "react-slick": "^0.31.0",
     "slick-carousel": "^1.8.1"
   },
   "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "eslint": "^8",
-    "eslint-config-next": "13.5.6",
-    "typescript": "^5"
+    "@types/node": "^22.20.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20.9.0"
   }
 }

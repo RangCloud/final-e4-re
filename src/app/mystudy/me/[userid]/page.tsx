@@ -12,14 +12,14 @@ import { loadMyApplicantApi } from "@/axios/fetcher/applicant";
    ex) /mystudy/me/657968bdd2d684ad75a2a616
 */
 
-const Page = async ({ params }: { params: { userid: string } }) => {
+const Page = async ({ params }: { params: Promise<{ userid: string }> }) => {
   //TODO: MyStudy 페이지에서 로그인한 유저인지를 판단
   let session = await getServerSession(authOptions);
   if (!session) {
     console.log("인증이 필요합니다."); // 모달창으로 변경할 예정
     return redirect("/study");
   }
-  const userId = params.userid;
+  const { userid: userId } = await params;
   const myStudyInfo = await loadMystudyOneApi(userId);
   const myAppliedStudy = await loadMyApplicantApi(userId);
   console.log({myStudyInfo, myAppliedStudy})

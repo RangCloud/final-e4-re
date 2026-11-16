@@ -4,7 +4,6 @@ import RecruitPost from "@/models/recruit_post";
 import { routeWrapperWithError } from "@/utils/routeWrapperWithError";
 import StudyNote from "@/models/study_note";
 import User from "@/models/user";
-import { useSearchParams } from "next/navigation";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/pages/api/auth/[...nextauth]";
 interface NextRequest {

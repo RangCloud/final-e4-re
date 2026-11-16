@@ -6,9 +6,12 @@ import { loadMystudyMemberApi } from "@/axios/fetcher/mystudy";
 /* 
    path: /mystudy/me/:userid/applicants/:recruitid
 */
-const Page = async ({ params }: { params: { userid: string, recruitid: string } }) => {
-  const userId = params.userid;
-  const recruitId = params.recruitid
+const Page = async ({
+  params,
+}: {
+  params: Promise<{ userid: string; recruitid: string }>;
+}) => {
+  const { userid: userId, recruitid: recruitId } = await params;
   // 스터디 참여 신청자
   console.log("스터디 참여 신청자")
   const data = await loadApplicantOfMyStudyApi(userId, recruitId)

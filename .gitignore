@@ -1,11 +1,15 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-.env
-
 /node_modules
 /.pnp
 .pnp.js
+
+# env files (API 키, DB 접속 정보 등 비밀값) - 절대 커밋 금지
+.env
+.env.*
+!.env.example
+.env.local
 
 # testing
 /coverage
@@ -19,15 +23,18 @@
 
 # misc
 .DS_Store
+Thumbs.db
+desktop.ini
 *.pem
+*.key
+*.p12
 
-# debug
+# debug / logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-
-# local env files
-.env*.local
+pnpm-debug.log*
 
 # vercel
 .vercel
@@ -35,3 +42,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# editor / IDE
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# Claude Code 로컬 설정
+.claude/settings.local.json

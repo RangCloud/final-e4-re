@@ -31,3 +31,6 @@ export const POST = async (req: NextRequest) => {
     return NextResponse.json(error, { status: 500 });
   }
 };
+
+// 빌드 시 정적 생성(응답 고정)을 막고 요청마다 DB를 조회하도록 강제
+export const dynamic = "force-dynamic";

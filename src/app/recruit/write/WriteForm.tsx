@@ -177,7 +177,7 @@ const WriteForm = () => {
                 closeOnScroll={true} // 스크롤을 움직였을 때 자동으로 닫히도록 설정 기본값 false
                 placeholderText="체크인 날짜 선택" // placeholder
                 selected={deadLine as Date} // value
-                onChange={(date) => setDeadLine(date as Date)} // 날짜를 선택하였을 때 실행될 함수
+                onChange={(date: Date | null) => setDeadLine(date as Date)} // 날짜를 선택하였을 때 실행될 함수
               />
             </div>
           </div>

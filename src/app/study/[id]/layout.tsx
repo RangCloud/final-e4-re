@@ -8,14 +8,14 @@ export const metadata: Metadata = {
   title: "스튜 | 스터디방",
 };
 
-export default function StudyLayout({
+export default async function StudyLayout({
   children,
   params,
 }: {
   children: React.ReactNode;
-  params: { id: number };
+  params: Promise<{ id: string }>;
 }) {
-  const { id } = params;
+  const { id } = await params;
 
   return (
     <div className={style.main_container}>

@@ -7,17 +7,17 @@ import {
   SetStateAction,
 } from "react";
 import dynamic from "next/dynamic";
-import "react-quill/dist/quill.snow.css";
+import "react-quill-new/dist/quill.snow.css";
+import "quill-resize-module/dist/resize.css";
 import "./custom_quill_editor.css";
 import { uploadImg } from "@/utils/uploadImg";
 
+// react-quill은 React 19에서 동작하지 않아(findDOMNode 제거) 후속 포크인 react-quill-new(Quill 2) 사용
 const ReactQuill = dynamic(
   async () => {
-    const { default: RQ } = await import("react-quill");
-    const { default: ImageResize } = await import(
-      "quill-image-resize-module-react"
-    );
-    RQ.Quill.register("modules/imageResize", ImageResize);
+    const { default: RQ, Quill } = await import("react-quill-new");
+    const { default: QuillResize } = await import("quill-resize-module");
+    Quill.register("modules/resize", QuillResize);
     return function comp({ forwardedRef, ...props }: any) {
       return <RQ ref={forwardedRef} {...props} />;
     };
@@ -32,7 +32,7 @@ interface IEditor {
 }
 
 export default function Editor({ content, setContent, placeholder }: IEditor) {
-  const quillRef = useRef<any>();
+  const quillRef = useRef<any>(null);
 
   useEffect(() => {
     if (quillRef && quillRef.current) {
@@ -91,7 +91,7 @@ export default function Editor({ content, setContent, placeholder }: IEditor) {
           image: imageHandler,
         },
       },
-      imageResize: {
+      resize: {
         modules: ["Resize", "DisplaySize"],
       },
     }),
