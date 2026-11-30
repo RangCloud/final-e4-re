@@ -41,25 +41,28 @@ const Page = ({ contents }: any) => {
     setOnEditor(true);
   };
 
-  // 내용 저장 아래 2줄
+  // 내 노트 저장 — 작성자는 서버가 세션으로 정하므로 주차와 내용만 보낸다
   const onSaveButtonClick = async () => {
-    setOnEditor(false);
-
     try {
-      await memberNotes(selectWeek);
       const response = await fetch(`/api/study/note/${id}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          /* author: memberId, */
           week: selectWeek,
           contents: editorContent,
         }),
       });
+      if (!response.ok) {
+        const { error } = await response.json().catch(() => ({ error: null }));
+        alert(error ?? "노트를 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+        return; // 실패하면 에디터를 열어 둔 채로 두어 작성한 내용이 사라지지 않게 한다
+      }
+      setOnEditor(false);
     } catch (error) {
-      console.error("에러", error);
+      console.error("노트 저장 중 에러", error);
+      alert("노트를 저장하지 못했습니다. 네트워크 상태를 확인해 주세요.");
     }
   };
 
@@ -79,16 +82,16 @@ const Page = ({ contents }: any) => {
 
   // 멤버 노트 데이터 받아옴
   const memberNotes = async (memberId: string) => {
-    console.log(memberId);
     try {
-      const url = `/api/study/note/${id}/?week=${selectWeek}`;
-      // console.log(url);
-      const result = await fetch(
-        `/api/study/note/${memberId}?week=${selectWeek}`
-      );
+      const params = new URLSearchParams({ week: selectWeek, member: memberId });
+      const result = await fetch(`/api/study/note/${id}?${params}`);
+      if (!result.ok) {
+        // 404(아직 안 씀)·403(멤버 아님)이면 빈 노트로 보여 준다
+        setMemberNoteContents("");
+        return;
+      }
       const data = await result.json();
-      // console.log(data);
-      setMemberNoteContents(data.contents);
+      setMemberNoteContents(data.contents ?? "");
     } catch (error) {
       console.error("멤버 노트를 가져오는 중 에러 발생", error);
     }
@@ -99,7 +102,6 @@ const Page = ({ contents }: any) => {
       try {
         const result = await fetch(`/api/study/studyinfo/${id}`);
         const data = await result.json();
-        console.log(data);
 
         if (data && data.weekCount) {
           setWeekCount(data.weekCount);
@@ -111,7 +113,8 @@ const Page = ({ contents }: any) => {
 
         if (data && data.weekGoal) {
           setWeekCount(data.weekGoal.length);
-          setSelectWeek(`${data.weekGoal.length}주차`);
+          // 선택 상자의 값은 "1", "2"… 숫자 문자열이라 같은 형식으로 맞춘다("5주차"면 어떤 항목과도 맞지 않음)
+          setSelectWeek(String(data.weekGoal.length));
         }
 
         setData(data);

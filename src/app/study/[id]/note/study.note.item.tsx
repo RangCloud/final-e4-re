@@ -1,45 +1,15 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import style from "./note.module.css";
 
+// 노트 내용은 부모(page.view.tsx)가 불러와 memberNoteContents로 내려준다.
+// 예전에 여기 있던 조회 코드는 부모가 넘기지 않는 prop(selectedMemberNote 등)에 기대어 실행되지 않았고,
+// 옛 API 주소 형식(/api/study/note/{멤버id})을 써서 지웠다.
 const StudyNoteItem = (props: any) => {
-  const {
-    studyMember,
-    selectWeek,
-    onSelectMemberNote,
-    selectedMemberNote,
-    memberNoteContents,
-    setMemberNoteContents,
-  } = props;
+  const { studyMember, onSelectMemberNote, selectedMemberNote, memberNoteContents } = props;
 
   const handleClick = () => {
     onSelectMemberNote(studyMember?.member?._id);
   };
-
-  useEffect(() => {
-    const fetchMemberNoteContents = async () => {
-      try {
-        // 멤버의 공부노트 데이터를 받아옴
-        const response = await fetch(
-          `/api/study/note/${studyMember?.member?._id}?week=${selectWeek}`
-        );
-        const data = await response.json();
-
-        // 받아온 내용을 상태로 업데이트
-        setMemberNoteContents(data.contents);
-      } catch (error) {
-        console.error("에러", error);
-      }
-    };
-
-    if (studyMember?.member?._id === selectedMemberNote) {
-      fetchMemberNoteContents();
-    }
-  }, [
-    studyMember?.member?._id,
-    selectWeek,
-    setMemberNoteContents,
-    selectedMemberNote,
-  ]);
 
   return (
     <div onClick={handleClick}>
